@@ -6,14 +6,14 @@ export const experience = [
     id: "linamar",
     company: "Linamar Corporation",
     shortName: "Linamar",
-    jobTitle: "Junior Systems Analyst",
+    jobTitle: "Systems Analyst Jr.",
     duration: "Jan. 2026 - Present",
     description: [
       "Gather requirements, prototype interfaces in Figma, and run SQL analysis and QA/UAT across internal enterprise applications.",
       "Supported a global ServiceNow rollout and led training for 4,000+ users across 4 regions (4.46/5 rating, $190K in cost savings).",
       "Build and evaluate internal automation and AI workflows with Microsoft Copilot Studio, Power Automate, and SharePoint.",
     ],
-    skills: ["ServiceNow", "SQL", "Figma", "Copilot Studio", "Power Automate"],
+    skills: ["ServiceNow", "SQL", "Figma", "Agentic AI", "Business Analysis", "QA Testing", "Project Management"],
   },
   {
     id: "ats",
@@ -50,6 +50,6 @@ export const experience = [
       "Planned, organized, and designed the company website with a focus on a clean, user-friendly experience.",
       "Tracked bugs and missing content systematically and presented UX improvement recommendations to the team.",
     ],
-    skills: ["Web Design", "UX", "Project Coordination"],
+    skills: ["Web Design", "UX", "Project Management"],
   },
 ];

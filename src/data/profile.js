@@ -5,11 +5,11 @@ export const profile = {
   name: "Ayaz Lockhat",
   firstName: "Ayaz",
   handle: "alockhat",
-  subtitle: "Systems Analyst | Software Developer",
+  subtitle: "Analyst | Developer",
   tagline:
-    "McMaster Computer Science grad working across enterprise systems and full-stack development — focused on clean design, practical code, and solving real problems.",
+    "Systems Analyst, developer, and Computer Science grad focused on intuitive design, practical engineering, and simplifying complex workflows.",
   shortBio: "Systems Analyst bridging software development, UI/UX, and AI.",
-  role: "Junior Systems Analyst",
+  role: "Systems Analyst Jr.",
   education: {
     school: "McMaster University",
     url: "https://future.mcmaster.ca/programs/computer-science/",
