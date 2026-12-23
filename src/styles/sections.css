@@ -1,4 +1,4 @@
-/* Section-specific layouts using shared tokens from theme.css */
+/* Section-specific layouts matching main's exact font families, sizes, and weights */
 
 /* ---------- NavBar ---------- */
 .nav-header {
@@ -26,7 +26,7 @@
 .nav-brand {
   font-family: var(--font-display);
   font-size: 24px;
-  font-weight: 700;
+  font-weight: bold;
   color: var(--lightest-slate);
   transition: color 0.2s ease;
 }
@@ -47,7 +47,7 @@
 .nav-link {
   font-family: var(--font-display);
   font-size: 22px;
-  font-weight: 700;
+  font-weight: bold;
   color: var(--lightest-slate);
   transition: color 0.2s ease;
 }
@@ -80,30 +80,29 @@
   margin: 0;
   font-family: var(--font-display);
   font-size: 96px;
-  font-weight: 400;
-  line-height: 1.05;
+  font-weight: normal;
   color: var(--lightest-slate);
 }
 
 .hero-name {
+  font-family: var(--font-display);
   font-weight: 800;
 }
 
 .hero-subtitle {
-  margin: 4px 0 0;
+  margin: -18px 0 0;
   font-family: var(--font-display);
   font-size: 40px;
-  font-weight: 400;
-  line-height: 1.25;
+  font-weight: 300;
   color: var(--slate);
 }
 
 .hero-desc {
-  margin: 10px auto 0;
-  max-width: 620px;
+  margin: 8px auto 0;
+  max-width: 600px;
   font-family: var(--font-display);
   font-size: 26px;
-  line-height: 1.38;
+  line-height: 1.4;
   color: var(--slate);
 }
 
@@ -118,7 +117,7 @@
 /* ---------- About ---------- */
 .about-grid {
   display: grid;
-  grid-template-columns: 360px 1fr;
+  grid-template-columns: 380px 1fr;
   gap: 20px;
   align-items: stretch;
 }
@@ -128,6 +127,7 @@
   height: 100%;
   display: flex;
   flex-direction: column;
+  font-size: 16px;
 }
 
 .profile-photo {
@@ -139,26 +139,25 @@
 }
 
 .profile-body {
-  padding: 18px 20px 22px;
+  padding: 16px 20px 22px;
   display: flex;
   flex-direction: column;
   flex: 1;
 }
 
 .card-heading {
-  margin: 0 0 8px;
+  margin: 0 0 10px;
   font-family: var(--font-display);
   font-size: 32px;
-  font-weight: 700;
-  line-height: 1.15;
+  font-weight: bold;
   color: var(--card-header);
 }
 
 .profile-summary {
   margin: 0 0 18px;
-  font-size: 14.5px;
-  line-height: 1.6;
-  color: var(--slate);
+  font-size: 16px;
+  line-height: 1.55;
+  color: var(--card-text);
 }
 
 .profile-info-list {
@@ -166,19 +165,19 @@
   margin: 0;
   padding: 0;
   display: grid;
-  gap: 11px;
-  font-size: 14.5px;
+  gap: 10px;
+  font-size: 16px;
   color: var(--card-text);
 }
 
 .profile-info-item {
   display: flex;
   align-items: center;
-  gap: 11px;
+  gap: 10px;
 }
 
 .profile-info-icon {
-  color: var(--slate);
+  color: var(--card-text);
   flex-shrink: 0;
 }
 
@@ -192,16 +191,17 @@
 }
 
 .bio-card {
-  padding: 22px 26px 24px;
+  padding: 20px 24px 24px;
   height: 100%;
   display: flex;
   flex-direction: column;
+  font-size: 16px;
 }
 
 .bio-paragraph {
-  margin: 0 0 14px;
-  font-size: 15px;
-  line-height: 1.72;
+  margin: 0 0 16px;
+  font-size: 16px;
+  line-height: 1.6;
   color: var(--card-text);
 }
 
@@ -213,34 +213,35 @@
 
 .bio-skills-label {
   margin: 0 0 10px;
-  font-family: var(--font-display);
-  font-size: 20px;
-  font-weight: 700;
-  letter-spacing: 0.02em;
+  font-family: var(--font-body);
+  font-size: 16px;
+  font-weight: normal;
   color: var(--slate);
 }
 
 /* ---------- Experience ---------- */
 .experience-card {
   padding: 20px;
+  font-size: 16px;
 }
 
 .job-title {
   margin: 0;
   font-family: var(--font-display);
   font-size: 32px;
-  font-weight: 700;
+  font-weight: bold;
   line-height: 1.2;
   color: var(--lightest-slate);
 }
 
 .job-company {
+  font-family: var(--font-display);
   font-size: 36px;
   font-weight: 800;
 }
 
 .job-duration {
-  margin: 4px 0 20px;
+  margin: 4px 0 24px;
   font-family: var(--font-display);
   font-size: 20px;
   color: var(--slate);
@@ -271,7 +272,7 @@
 
 .project-media {
   overflow: hidden;
-  height: 175px;
+  height: 180px;
   flex-shrink: 0;
   background-color: #0b0e13;
 }
@@ -282,15 +283,15 @@
   height: 100%;
   object-fit: cover;
   object-position: center;
-  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: transform 0.3s ease;
 }
 
 .project-card:hover .project-media img {
-  transform: scale(1.04);
+  transform: scale(1.05);
 }
 
 .project-body {
-  padding: 16px;
+  padding: 1rem;
   display: flex;
   flex-direction: column;
   flex: 1;
@@ -312,10 +313,10 @@
 
 .project-title {
   margin: 0;
-  font-family: var(--font-display);
-  font-size: 25px;
-  font-weight: 700;
-  line-height: 1.15;
+  font-family: var(--font-body);
+  font-size: 24px;
+  font-weight: 600;
+  line-height: 1.2;
   color: var(--card-header);
   white-space: nowrap;
   overflow: hidden;
@@ -331,9 +332,10 @@
 }
 
 .project-desc {
-  margin: 8px 0 14px;
-  font-size: 13.5px;
-  line-height: 1.58;
+  margin: 0.5rem 0 0.85rem;
+  font-family: var(--font-body);
+  font-size: 14px;
+  line-height: 1.5;
   color: var(--card-text);
   display: -webkit-box;
   -webkit-line-clamp: 4;
@@ -347,11 +349,10 @@
 
 /* ---------- Footer ---------- */
 .site-footer {
-  padding: 96px 20px 44px;
+  padding: 100px 20px 40px;
   text-align: center;
   font-family: var(--font-display);
-  font-size: 18px;
-  line-height: 1.4;
+  font-size: 16px;
   color: var(--slate);
 }
 
@@ -377,15 +378,27 @@
   }
 
   .hero-subtitle {
+    margin: 0;
     font-size: 22px;
   }
 
   .hero-desc {
-    font-size: 19px;
+    font-size: 18px;
+  }
+
+  .profile-card,
+  .bio-card {
+    font-size: 14px;
+  }
+
+  .profile-summary,
+  .profile-info-list,
+  .bio-paragraph {
+    font-size: 14px;
   }
 
   .card-heading {
-    font-size: 26px;
+    font-size: 24px;
   }
 
   .bio-card {

@@ -12,11 +12,10 @@
 }
 
 .ui-section-title {
-  margin: 0 0 36px;
+  margin: 0 0 42px;
   font-family: var(--font-body);
   font-size: 46px;
-  font-weight: 700;
-  line-height: 1.15;
+  font-weight: bold;
   color: var(--lightest-slate);
 }
 
@@ -49,7 +48,6 @@
   color: var(--lightest-slate);
   font-family: var(--font-body);
   font-size: 14px;
-  font-weight: 500;
   cursor: pointer;
   transition:
     border-color 0.2s ease,
@@ -103,11 +101,11 @@
 .ui-badge {
   display: inline-flex;
   align-items: center;
-  padding: 3px 10px;
+  padding: 2px 9px;
   border-radius: var(--radius-pill);
   font-family: var(--font-body);
   font-size: 12px;
-  line-height: 1.4;
+  line-height: 1.45;
   white-space: nowrap;
   transition:
     border-color 0.2s ease,
@@ -141,8 +139,8 @@
 
 .ui-bullets li {
   position: relative;
-  padding-left: 26px;
-  padding-bottom: 14px;
+  padding-left: 30px;
+  padding-bottom: 16px;
   font-family: var(--font-display);
   font-size: 22px;
   line-height: 1.45;
@@ -156,7 +154,7 @@
 .ui-bullets li::before {
   content: "‣";
   position: absolute;
-  left: 2px;
+  left: 0;
   top: 0;
   color: var(--bullet);
 }
@@ -190,7 +188,7 @@
   background: transparent;
   text-align: left;
   font-family: var(--font-display);
-  font-size: 20px;
+  font-size: 16px;
   line-height: 1.25;
   color: var(--lightest-slate);
   cursor: pointer;

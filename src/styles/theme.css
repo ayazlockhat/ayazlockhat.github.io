@@ -25,8 +25,8 @@
   --gradient: linear-gradient(to left, #f62459 35%, #c471ed 47%, #12c2e9 73%);
   --gradient-inline: linear-gradient(180deg, #f62459 35%, #c471ed 47%, #12c2e9 73%);
 
-  --font-display: "NTR", -apple-system, BlinkMacSystemFont, sans-serif;
-  --font-body: "Prompt", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-display: "NTR", sans-serif;
+  --font-body: "Prompt", sans-serif;
 
   --radius-card: 1rem;
   --radius-pill: 999px;
@@ -90,7 +90,8 @@ button {
   background-clip: text;
   -webkit-text-fill-color: transparent;
   color: transparent;
-  font-weight: 700;
+  font-size: 17px;
+  font-weight: bold;
 }
 
 /* Scroll reveal animation */
