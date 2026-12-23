@@ -1,27 +1,23 @@
 import React from "react";
-import Intro from "./components/Intro";
-import Experience from "./components/Experience";
-import About from "./components/About";
-import Credits from "./components/Credits";
+import { TooltipProvider } from "./components/ui/Tooltip";
 import NavBar from "./components/NavBar";
+import Hero from "./components/Hero";
+import About from "./components/About";
+import Experience from "./components/Experience";
 import Projects from "./components/Projects";
-import "./App.css";
-import "./styles/Global.css";
-import "rsuite/dist/rsuite.min.css";
+import Footer from "./components/Footer";
 
-function App() {
+export default function App() {
   return (
-    <div className="App">
+    <TooltipProvider>
       <NavBar />
-      <div id="content">
-        <Intro />
+      <main>
+        <Hero />
         <About />
         <Experience />
         <Projects />
-        <Credits />
-      </div>
-    </div>
+      </main>
+      <Footer />
+    </TooltipProvider>
   );
 }
-
-export default App;

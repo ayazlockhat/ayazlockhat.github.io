@@ -1,166 +1,74 @@
-import React, { useState, useEffect } from "react";
-import FadeInSection from "./FadeInSection";
-import "../styles/Projects.css";
-import GitHubIcon from "@mui/icons-material/GitHub";
-import LaunchIcon from "@mui/icons-material/Launch";
-import Pagination from "@mui/material/Pagination";
+import React from "react";
+import { ExternalLink } from "lucide-react";
+import Section from "./ui/Section";
+import Card from "./ui/Card";
+import Reveal from "./ui/Reveal";
+import { Badge, BadgeList } from "./ui/Badge";
+import { Tooltip } from "./ui/Tooltip";
+import { GitHubIcon } from "./ui/BrandIcons";
+import { projects } from "../data/projects";
 
-const Projects = () => {
-  const [currentPage, setCurrentPage] = useState(1);
-  const [isMobile, setIsMobile] = useState(false);
-  const projectsPerPage = isMobile ? 3 : 6;
-
-  useEffect(() => {
-    const checkMobile = () => {
-      setIsMobile(window.innerWidth <= 600);
-    };
-
-    checkMobile();
-    window.addEventListener("resize", checkMobile);
-
-    return () => window.removeEventListener("resize", checkMobile);
-  }, []);
-
-  const projects = [
-    {
-      title: "ChatOTP",
-      description:
-        "A Full-stack AI chatbot leveraging FastAPI, React, and OpenAI, using scraped resources and embeddings for fast, accurate responses.",
-      image: "/images/chatotp.png",
-      technologies: ["Python", "React", "OpenAI", "ChromaDB"],
-      githubLink: "https://github.com/ayazlockhat/COTO-ChatBot",
-      demoLink: null,
-    },
-    {
-      title: "ShareWize",
-      description:
-        "ShareWize makes bill splitting easy with React, Node.js, AWS, and Bootstrap, providing seamless group expense management.",
-      image: "/images/shareWize.png",
-      technologies: ["React", "Node.js", "AWS", "Bootstrap"],
-      githubLink: "https://github.com/ayazlockhat/ShareWize",
-      demoLink: null,
-    },
-    {
-      title: "CS Coursebook",
-      description:
-        "Manage grades with secure, reliable storage through our course book, built with ReactJS, CSS, and HTML.",
-      image: "/images/CSC.jpg",
-      technologies: ["React", "JavaScript", "CSS", "Node.js"],
-      githubLink: "https://github.com/naseer-rehman/Common-Sense-Coursebook",
-      demoLink: "https://common-sense-coursebook.vercel.app/",
-    },
-    {
-      title: "Finance Bot",
-      description:
-        "A Dockerized Discord bot built with Python and Yahoo Finance API to deliver real-time stock and crypto data via user commands.",
-      image: "/images/financebot.png    ",
-      technologies: ["Python", "Docker", "yFinance"],
-      githubLink: "https://github.com/ayazlockhat/finance-bot",
-      demoLink: null,
-    },
-    {
-      title: "Ethereum Bot",
-      description:
-        "A discord bot built using web API's and Javascript to provide users with current price and gas fees on Ethereum.",
-      image: "/images/ethbot.jpg",
-      technologies: ["JavaScript", "discord.js", "Web API"],
-      githubLink: "https://github.com/ayazlockhat/Ethereum-Discord-Bot",
-      demoLink: null,
-    },
-    {
-      title: "IOS Stock Widget",
-      description:
-        "An IOS widget used to track stocks portfolio using JavaScript, JSON Endpoint API, Google Finance API, and Google Sheets.",
-      image: "/images/widget.jpg",
-      technologies: ["JavaScript", "JSON Endpoint API"],
-      githubLink: "https://github.com/ayazlockhat/IOS-Stock-Widget-Sheets",
-      demoLink: null,
-    },
-  ];
-
-  const totalPages = Math.ceil(projects.length / projectsPerPage);
-  const startIndex = (currentPage - 1) * projectsPerPage;
-  const endIndex = startIndex + projectsPerPage;
-  const currentProjects = projects.slice(startIndex, endIndex);
-
-  const handlePageChange = (event, value) => {
-    setCurrentPage(value);
-  };
-
+export default function Projects() {
   return (
-    <div id="projects">
-      <FadeInSection>
-        <div className="section-header">
-          <span className="section-title">/ projects</span>
-        </div>
-        <div className="projects-content">
-          {currentProjects.map((project, index) => (
-            <FadeInSection key={index}>
-              <div className="project-card">
-                <div className="project-image">
-                  <img src={project.image} alt={project.title} />
-                </div>
-                <FadeInSection>
-                  <div className="project-content">
-                    <div className="project-header">
-                      <h3>{project.title}</h3>
-                      <div className="project-links">
+    <Section id="projects" title="projects">
+      <div className="projects-grid">
+        {projects.map((project, index) => (
+          <Reveal key={project.id} delay={index * 50} style={{ height: "100%" }}>
+            <Card as="article" interactive className="project-card">
+              <div className="project-media">
+                <img src={project.image} alt={`${project.title} preview`} decoding="async" />
+              </div>
+
+              <div className="project-body">
+                <div className="project-header">
+                  <div className="project-title-group">
+                    <h3 className="project-title">{project.title}</h3>
+                    {project.featured && <Badge variant="subtle">Featured</Badge>}
+                  </div>
+
+                  <div className="project-links">
+                    {project.githubLink && (
+                      <Tooltip content="Source code">
                         <a
                           href={project.githubLink}
                           target="_blank"
                           rel="noopener noreferrer"
+                          aria-label={`${project.title} — Source code`}
+                          className="ui-icon-btn"
                         >
-                          <GitHubIcon />
+                          <GitHubIcon size={18} />
                         </a>
-                        {project.demoLink && (
-                          <a
-                            href={project.demoLink}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                          >
-                            <LaunchIcon />
-                          </a>
-                        )}
-                      </div>
-                    </div>
-                    <p>{project.description}</p>
-                    <div className="project-technologies">
-                      {project.technologies.map((tech, techIndex) => (
-                        <span key={techIndex} className="tech-tag">
-                          {tech}
-                        </span>
-                      ))}
-                    </div>
+                      </Tooltip>
+                    )}
+                    {project.demoLink && (
+                      <Tooltip content="Live demo">
+                        <a
+                          href={project.demoLink}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          aria-label={`${project.title} — Live demo`}
+                          className="ui-icon-btn"
+                        >
+                          <ExternalLink size={18} aria-hidden="true" />
+                        </a>
+                      </Tooltip>
+                    )}
                   </div>
-                </FadeInSection>
-              </div>
-            </FadeInSection>
-          ))}
-        </div>
-        {totalPages > 1 && (
-          <div className="pagination-controls">
-            <Pagination
-              count={totalPages}
-              page={currentPage}
-              onChange={handlePageChange}
-              size={"medium"}
-              sx={{
-                "& .MuiPaginationItem-root": {
-                  borderRadius: "15px",
-                  "&:hover": {
-                    backgroundColor: "var(--slate)",
-                  },
-                  "&.Mui-selected": {
-                    backgroundColor: "var(--slate)",
-                  },
-                },
-              }}
-            />
-          </div>
-        )}
-      </FadeInSection>
-    </div>
-  );
-};
+                </div>
 
-export default Projects;
+                <p className="project-desc">{project.description}</p>
+
+                <BadgeList
+                  items={project.technologies}
+                  variant="solid"
+                  label={`${project.title} technologies`}
+                  className="project-tags"
+                />
+              </div>
+            </Card>
+          </Reveal>
+        ))}
+      </div>
+    </Section>
+  );
+}

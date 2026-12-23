@@ -1,101 +1,72 @@
 import React from "react";
-import "../styles/About.css";
-import FadeInSection from "./FadeInSection";
-import SchoolOutlinedIcon from "@mui/icons-material/SchoolOutlined";
-import HomeOutlinedIcon from "@mui/icons-material/HomeOutlined";
-import EmailOutlinedIcon from "@mui/icons-material/EmailOutlined";
-import DescriptionOutlinedIcon from "@mui/icons-material/DescriptionOutlined";
+import { Briefcase, GraduationCap, MapPin, Mail, FileText } from "lucide-react";
+import Section from "./ui/Section";
+import Card from "./ui/Card";
+import Reveal from "./ui/Reveal";
+import RichText from "./ui/RichText";
+import { BadgeList } from "./ui/Badge";
+import { profile, bio, coreSkills } from "../data/profile";
 
-const About = () => {
+const infoRows = [
+  { Icon: Briefcase, label: profile.role },
+  { Icon: GraduationCap, label: profile.education.school, href: profile.education.url, external: true },
+  { Icon: MapPin, label: profile.location },
+  { Icon: Mail, label: profile.email, href: `mailto:${profile.email}` },
+  { Icon: FileText, label: "Resume", href: profile.resume, external: true },
+];
+
+export default function About() {
   return (
-    <div id="about">
-      <FadeInSection>
-        <div className="section-header">
-          <span className="section-title">/ about me</span>
-        </div>
-        <div className="about-me-content">
-          <div className="about-me-card">
-            <FadeInSection>
-              <img alt="ayaz" src="/images/selfimage.jpg" />
-              <h3>Ayaz Lockhat</h3>
-              <p>
-                Computer Science graduate with a passion for programming and
-                expanding knowledge.
-              </p>
-              <div className="info">
-                <SchoolOutlinedIcon />
-                <a
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  href="https://future.mcmaster.ca/programs/computer-science/"
-                >
-                  McMaster University
-                </a>
-              </div>
-              <div className="info">
-                <HomeOutlinedIcon />
-                <span>Ontario, Canada</span>
-              </div>
-              <div className="info">
-                <EmailOutlinedIcon />
-                <a
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  href="mailto:ayazzlockhat@gmail.com"
-                >
-                  ayazzlockhat@gmail.com
-                </a>
-              </div>
-              <div className="info">
-                <DescriptionOutlinedIcon />
-                <a
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  href="resources/AyazLockhat_Resume.pdf"
-                >
-                  Resume
-                </a>
-              </div>
-            </FadeInSection>
-          </div>
-
-          <div className="about-me-card">
-            <FadeInSection>
-              <h3>Who I am</h3>
-              <p>
-                Hi, my name is <b> Ayaz Lockhat</b>. I graduated from
-                <b> McMaster University</b> with a degree in
-                <b> Computer Science</b>. I build solutions for real-world
-                problems, thrive on tackling complex challenges, and
-                continuously expand my toolkit with new languages and
-                frameworks.
-              </p>
-              <p>
-                During my spare time, I enjoy going on hikes, playing video
-                games, spending time with family and friends, and travelling
-                around the world.
-              </p>
-              <p>
-                These are some languages/technologies I've been working with:
-              </p>
-              <ul>
-                <li>Python</li>
-                <li>JavaScript</li>
-                <li>React</li>
-                <li>C</li>
-                <li>SQL</li>
-                <li>Git</li>
-                <li>C#</li>
-                <li>Typescript</li>
-                <li>Java</li>
-                <li>SAS</li>
+    <Section id="about" title="about me" compactTop>
+      <div className="about-grid">
+        <Reveal style={{ height: "100%" }}>
+          <Card as="article" className="profile-card">
+            <img
+              className="profile-photo"
+              src={profile.photo}
+              alt={`Portrait of ${profile.name}`}
+            />
+            <div className="profile-body">
+              <h3 className="card-heading">{profile.name}</h3>
+              <p className="profile-summary">{profile.shortBio}</p>
+              <ul className="profile-info-list">
+                {infoRows.map(({ Icon, label, href, external }) => (
+                  <li key={label} className="profile-info-item">
+                    <Icon size={20} className="profile-info-icon" aria-hidden="true" />
+                    {href ? (
+                      <a
+                        href={href}
+                        className="profile-info-link"
+                        {...(external && { target: "_blank", rel: "noopener noreferrer" })}
+                      >
+                        {label}
+                      </a>
+                    ) : (
+                      <span>{label}</span>
+                    )}
+                  </li>
+                ))}
               </ul>
-            </FadeInSection>
-          </div>
-        </div>
-      </FadeInSection>
-    </div>
-  );
-};
+            </div>
+          </Card>
+        </Reveal>
 
-export default About;
+        <Reveal delay={90} style={{ height: "100%" }}>
+          <Card as="article" className="bio-card">
+            <h3 className="card-heading">Who I am</h3>
+            {bio.map((paragraph) => (
+              <p key={paragraph.slice(0, 24)} className="bio-paragraph">
+                <RichText text={paragraph} />
+              </p>
+            ))}
+
+            <div className="bio-skills">
+              <h4 className="bio-skills-label">Skills</h4>
+              <BadgeList items={coreSkills} variant="outline" label="Core skills" />
+            </div>
+          </Card>
+        </Reveal>
+      </div>
+    </Section>
+  );
+}
