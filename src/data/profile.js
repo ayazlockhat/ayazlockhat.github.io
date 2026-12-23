@@ -31,10 +31,9 @@ export const profile = {
 export const bio = [
   "Hi, I'm **Ayaz Lockhat** - a **Systems Analyst** and **Computer Science** graduate from **McMaster University**. I work where business needs meet engineering: gathering requirements, prototyping interfaces in Figma, analyzing data with SQL, and shipping real software.",
   "Across my full-time work and 16+ months of software and consulting co-ops, I've helped roll out enterprise platforms to thousands of users, built React and TypeScript front-ends, and explored practical AI and automation tools.",
-  "Outside of work, I enjoy playing and following sports (soccer, hockey, basketball, and baseball), tinkering with smart-home tech, gaming, travelling, and spending time with family and friends.",
+  "Outside of work, I enjoy playing and following sports (soccer, hockey, basketball, and baseball), tinkering with my homelab server, gaming, travelling, and spending time with family and friends.",
 ];
 
-/** 10 core skills showcased inside the "Who I am" card. */
 export const coreSkills = [
   "Python",
   "TypeScript",

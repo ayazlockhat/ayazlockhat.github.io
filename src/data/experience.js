@@ -9,7 +9,7 @@ export const experience = [
     jobTitle: "Systems Analyst Jr.",
     employmentType: "Full-Time",
     duration: "Jan. 2026 - Present",
-    location: "Guelph, ON",
+    location: "Guelph, Ontario",
     description: [
       "Gather requirements, prototype interfaces in Figma, and run SQL analysis and QA/UAT across internal enterprise applications.",
       "Supported a global ServiceNow rollout and led training for 4,000+ users across 4 regions (4.46/5 rating, $190K in cost savings).",
@@ -19,12 +19,12 @@ export const experience = [
   },
   {
     id: "ats",
-    company: "ATS Automation",
+    company: "ATS Corporation",
     shortName: "ATS",
     jobTitle: "UI/UX Software Developer",
     employmentType: "Co-op",
     duration: "Jan. 2024 - Dec. 2024",
-    location: "Cambridge, ON",
+    location: "Cambridge, Ontario",
     description: [
       "Built user-facing web interfaces with React, TypeScript, and SCSS, integrating REST APIs with React Hooks and Redux.",
       "Developed backend services in C# and SQL, using Docker to standardize local environments and streamline API integration.",
@@ -39,7 +39,7 @@ export const experience = [
     jobTitle: "Assistant Technical Consultant",
     employmentType: "Co-op",
     duration: "May 2022 - Aug. 2022",
-    location: "Toronto, ON",
+    location: "Toronto, Ontario",
     description: [
       "Analyzed, validated, and audited large datasets with SQL and SAS, and created reporting dashboards in SAS Visual Analytics.",
       "Supported QA testing and verification for a Microsoft Azure cloud migration for a major Canadian insurance provider.",
@@ -53,7 +53,7 @@ export const experience = [
     jobTitle: "Web Project Manager",
     employmentType: "Internship",
     duration: "May 2020 - Aug. 2020",
-    location: "Cambridge, ON",
+    location: "Cambridge, Ontario",
     description: [
       "Planned, organized, and designed the company website with a focus on a clean, user-friendly experience.",
       "Tracked bugs and missing content systematically and presented UX improvement recommendations to the team.",

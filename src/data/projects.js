@@ -6,7 +6,7 @@ export const projects = [
   {
     id: "chatotp",
     title: "ChatOTP",
-    featured: true,
+    featured: false,
     description:
       "Full-stack RAG AI chatbot built with FastAPI, React, OpenAI, and ChromaDB using vector embeddings for fast, accurate answers.",
     image: "/images/chatotp.png",
@@ -17,7 +17,7 @@ export const projects = [
   {
     id: "sharewize",
     title: "ShareWize",
-    featured: true,
+    featured: false,
     description:
       "Full-stack group expense-splitting web application built with React, Node.js, AWS, and Bootstrap for simple shared bill tracking.",
     image: "/images/shareWize.png",
