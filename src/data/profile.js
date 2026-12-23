@@ -8,7 +8,7 @@ export const profile = {
   subtitle: "Systems Analyst | Software Developer",
   tagline:
     "McMaster Computer Science grad working across enterprise systems and full-stack development — focused on clean design, practical code, and solving real problems.",
-  shortBio: "Computer Science grad who enjoys building clean software and solving real problems.",
+  shortBio: "Systems Analyst bridging software development, UI/UX, and AI.",
   role: "Junior Systems Analyst",
   education: {
     school: "McMaster University",
@@ -29,7 +29,7 @@ export const profile = {
  * the signature gradient highlight (rendered by <RichText />).
  */
 export const bio = [
-  "Hi, I'm **Ayaz Lockhat** — a **Systems Analyst** and **Computer Science** graduate from **McMaster University**. I work where business needs meet engineering: gathering requirements, prototyping interfaces in Figma, analyzing data with SQL, and shipping real software.",
+  "Hi, I'm **Ayaz Lockhat** - a **Systems Analyst** and **Computer Science** graduate from **McMaster University**. I work where business needs meet engineering: gathering requirements, prototyping interfaces in Figma, analyzing data with SQL, and shipping real software.",
   "Across my full-time work and 16+ months of software and consulting co-ops, I've helped roll out enterprise platforms to thousands of users, built React and TypeScript front-ends, and explored practical AI and automation tools.",
   "Outside of work, I enjoy playing and following sports (soccer, hockey, basketball, and baseball), tinkering with smart-home tech, gaming, travelling, and spending time with family and friends.",
 ];
@@ -40,10 +40,11 @@ export const coreSkills = [
   "TypeScript",
   "React",
   "SQL",
-  "C#",
   "Docker",
   "Figma",
   "ServiceNow",
   "AI & Automation",
   "Systems Analysis",
+  "UI/UX Prototyping",
+  "QA Testing",
 ];

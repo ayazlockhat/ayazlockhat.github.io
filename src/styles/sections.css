@@ -77,7 +77,6 @@
 }
 
 .hero-title {
-  margin: 0;
   font-family: var(--font-display);
   font-size: 96px;
   font-weight: normal;
@@ -146,7 +145,7 @@
 }
 
 .card-heading {
-  margin: 0 0 10px;
+  margin: 0 0 -10px;
   font-family: var(--font-display);
   font-size: 32px;
   font-weight: bold;
@@ -157,7 +156,7 @@
   margin: 0 0 18px;
   font-size: 16px;
   line-height: 1.55;
-  color: var(--card-text);
+  color: var(--slate);
 }
 
 .profile-info-list {

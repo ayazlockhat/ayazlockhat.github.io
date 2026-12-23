@@ -6,7 +6,7 @@ export default function RichText({ text }) {
 
   return parts.map((part, index) =>
     part.startsWith("**") && part.endsWith("**") ? (
-      <strong key={index} className="gradient-text-inline">
+      <strong key={index} className="gradient-text">
         {part.slice(2, -2)}
       </strong>
     ) : (
