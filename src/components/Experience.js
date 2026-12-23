@@ -22,11 +22,17 @@ export default function Experience() {
           <TabsPanels>
             {experience.map((role) => (
               <TabsContent key={role.id} value={role.id}>
-                <h3 className="job-title">
-                  {role.jobTitle} @{" "}
+                <h3 className="job-title">{role.jobTitle}</h3>
+                <div className="job-subtitle">
                   <span className="gradient-text job-company">{role.company}</span>
-                </h3>
-                <div className="job-duration">{role.duration}</div>
+                  <span className="job-sep" aria-hidden="true">·</span>
+                  <span>{role.employmentType}</span>
+                </div>
+                <div className="job-meta">
+                  <span>{role.duration}</span>
+                  <span className="job-sep" aria-hidden="true">·</span>
+                  <span>{role.location}</span>
+                </div>
                 <BulletList items={role.description} className="job-bullets" />
                 <BadgeList
                   items={role.skills}
