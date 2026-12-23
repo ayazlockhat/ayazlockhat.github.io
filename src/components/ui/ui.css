@@ -159,35 +159,54 @@
   color: var(--bullet);
 }
 
-/* Radix Tabs — clean vertical sidebar tabs on desktop, horizontal on mobile */
+/* Radix Tabs — vertical sidebar tabs with sliding indicator on desktop, horizontal on mobile */
 .ui-tabs {
   display: flex;
   flex-direction: row;
-  min-height: 360px;
+  min-height: 380px;
 }
 
 .ui-tabs-list {
+  position: relative;
   display: flex;
   flex-direction: column;
   flex-shrink: 0;
-  width: 200px;
+  width: 250px;
   border-right: 1px solid rgba(255, 255, 255, 0.12);
   gap: 2px;
+}
+
+.ui-tabs-indicator {
+  position: absolute;
+  top: 0;
+  right: -2px;
+  width: 3px;
+  border-radius: 999px;
+  background-color: var(--accent);
+  pointer-events: none;
+  opacity: 0;
+}
+
+.ui-tabs-indicator--animated {
+  transition:
+    transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+    height 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+    width 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.2s ease;
 }
 
 .ui-tabs-trigger {
   position: relative;
   display: flex;
   align-items: center;
-  width: calc(100% + 1px);
+  width: 100%;
   min-height: 48px;
-  margin-right: -1px;
   padding: 10px 18px 10px 14px;
   border: 0;
-  border-right: 3px solid transparent;
   border-radius: 8px 0 0 8px;
   background: transparent;
   text-align: left;
+  white-space: nowrap;
   font-family: var(--font-display);
   font-size: 22px;
   font-weight: bold;
@@ -195,9 +214,8 @@
   color: var(--lightest-slate);
   cursor: pointer;
   transition:
-    color 0.2s ease,
-    background-color 0.2s ease,
-    border-color 0.2s ease;
+    color 0.25s ease,
+    background-color 0.25s ease;
 }
 
 .ui-tabs-trigger:hover {
@@ -207,33 +225,78 @@
 
 .ui-tabs-trigger[data-state="active"] {
   color: var(--accent);
-  border-right-color: var(--accent);
   background-color: rgba(93, 121, 154, 0.08);
 }
 
-.ui-tabs-panel {
+/* Stack all panels in one grid cell so card height stays locked to the tallest role */
+.ui-tabs-panels {
   flex: 1;
   min-width: 0;
+  display: grid;
+}
+
+.ui-tabs-panel {
+  grid-area: 1 / 1;
+  min-width: 0;
   padding: 4px 12px 8px 28px;
+  transition:
+    opacity 0.36s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.36s cubic-bezier(0.22, 1, 0.36, 1),
+    visibility 0.36s;
 }
 
 .ui-tabs-panel[hidden] {
-  display: none;
+  display: block;
 }
 
-@keyframes tab-fade {
-  from {
-    opacity: 0;
-    transform: translateY(4px);
-  }
-  to {
-    opacity: 1;
-    transform: none;
-  }
+.ui-tabs-panel[data-state="inactive"] {
+  opacity: 0;
+  transform: translateY(10px);
+  visibility: hidden;
+  pointer-events: none;
+  transition:
+    opacity 0.16s ease-out,
+    transform 0.16s ease-out,
+    visibility 0.16s;
 }
 
 .ui-tabs-panel[data-state="active"] {
-  animation: tab-fade 0.2s ease-out;
+  opacity: 1;
+  transform: translateY(0);
+  visibility: visible;
+  pointer-events: auto;
+  transition-delay: 0.06s;
+}
+
+.ui-tabs-panel .ui-bullets li,
+.ui-tabs-panel .job-skills {
+  transition:
+    opacity 0.36s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.36s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.ui-tabs-panel[data-state="inactive"] .ui-bullets li,
+.ui-tabs-panel[data-state="inactive"] .job-skills {
+  opacity: 0;
+  transform: translateY(8px);
+  transition-duration: 0.14s;
+  transition-delay: 0s;
+}
+
+.ui-tabs-panel[data-state="active"] .ui-bullets li:nth-child(1) {
+  transition-delay: 0.1s;
+}
+
+.ui-tabs-panel[data-state="active"] .ui-bullets li:nth-child(2) {
+  transition-delay: 0.15s;
+}
+
+.ui-tabs-panel[data-state="active"] .ui-bullets li:nth-child(3) {
+  transition-delay: 0.2s;
+}
+
+.ui-tabs-panel[data-state="active"] .job-skills {
+  transition-delay: 0.24s;
 }
 
 /* Radix Tooltip — crisp Apple/shadcn floating label */
@@ -267,7 +330,7 @@
   }
 }
 
-@media only screen and (max-width: 680px) {
+@media only screen and (max-width: 720px) {
   .ui-section {
     padding: 72px 16px 0;
   }
@@ -297,21 +360,22 @@
     display: none;
   }
 
+  .ui-tabs-indicator {
+    top: auto;
+    right: auto;
+    left: 0;
+    bottom: 0;
+    width: auto;
+    height: 3px;
+  }
+
   .ui-tabs-trigger {
     width: auto;
     min-height: 42px;
-    margin-right: 0;
     white-space: nowrap;
-    border-right: 0;
-    border-bottom: 3px solid transparent;
     border-radius: 8px 8px 0 0;
     padding: 8px 14px;
     font-size: 18px;
-  }
-
-  .ui-tabs-trigger[data-state="active"] {
-    border-right-color: transparent;
-    border-bottom-color: var(--accent);
   }
 
   .ui-tabs-panel {
@@ -325,7 +389,14 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .ui-tabs-panel[data-state="active"],
+  .ui-tabs-indicator--animated,
+  .ui-tabs-panel,
+  .ui-tabs-panel .ui-bullets li,
+  .ui-tabs-panel .job-skills {
+    transition: none;
+    transform: none;
+  }
+
   .ui-tooltip-content {
     animation: none;
   }

@@ -17,7 +17,7 @@ export const experience = [
   },
   {
     id: "ats",
-    company: "ATS Corporation",
+    company: "ATS Automation",
     shortName: "ATS",
     jobTitle: "UI/UX Software Developer Co-op",
     duration: "Jan. 2024 - Dec. 2024",
