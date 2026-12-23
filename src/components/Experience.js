@@ -28,11 +28,8 @@ export default function Experience() {
                   <span className="job-sep" aria-hidden="true">·</span>
                   <span>{role.employmentType}</span>
                 </div>
-                <div className="job-meta">
-                  <span>{role.duration}</span>
-                  <span className="job-sep" aria-hidden="true">·</span>
-                  <span>{role.location}</span>
-                </div>
+                <div className="job-duration">{role.duration}</div>
+                <div className="job-location">{role.location}</div>
                 <BulletList items={role.description} className="job-bullets" />
                 <BadgeList
                   items={role.skills}
